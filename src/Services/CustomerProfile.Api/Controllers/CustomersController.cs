@@ -14,16 +14,18 @@ public class CustomersController(CustomerDbContext dbContext) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<Customer>>> GetAll(
+        [FromQuery] string? q,
         [FromQuery] string? search,
         CancellationToken cancellationToken)
     {
         var customers = dbContext.Customers.AsNoTracking();
-        if (!string.IsNullOrWhiteSpace(search))
+        var filter = string.IsNullOrWhiteSpace(q) ? search : q;
+        if (!string.IsNullOrWhiteSpace(filter))
         {
             customers = customers.Where(customer =>
-                customer.FullName.Contains(search)
-                || customer.Email.Contains(search)
-                || customer.Phone.Contains(search));
+                customer.FullName.Contains(filter)
+                || customer.Email.Contains(filter)
+                || customer.Phone.Contains(filter));
         }
 
         return Ok(await customers.OrderBy(customer => customer.FullName)
