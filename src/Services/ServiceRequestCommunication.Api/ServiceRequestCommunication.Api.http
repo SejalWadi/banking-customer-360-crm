@@ -1,0 +1,24 @@
+@ServiceRequestCommunication.Api_HostAddress = http://localhost:5107
+@ServiceRequestCommunication.Api_BearerToken = replace-with-jwt
+@customerId = d785ce2a-e680-43bb-8434-539c2235f120
+
+GET {{ServiceRequestCommunication.Api_HostAddress}}/api/service-requests?customerId={{customerId}}&status=PendingApproval
+Authorization: Bearer {{ServiceRequestCommunication.Api_BearerToken}}
+Accept: application/json
+
+###
+
+GET {{ServiceRequestCommunication.Api_HostAddress}}/api/communications?customerId={{customerId}}&channel=Email
+Authorization: Bearer {{ServiceRequestCommunication.Api_BearerToken}}
+Accept: application/json
+
+###
+
+POST {{ServiceRequestCommunication.Api_HostAddress}}/api/service-requests
+Authorization: Bearer {{ServiceRequestCommunication.Api_BearerToken}}
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "requestType": "DebitCard"
+}

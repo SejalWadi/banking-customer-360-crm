@@ -7,5 +7,6 @@
     <Project Path="src/Services/AccountTransaction.Api/AccountTransaction.Api.csproj" />
     <Project Path="src/Services/ComplaintManagement.Api/ComplaintManagement.Api.csproj" />
     <Project Path="src/Services/CustomerProfile.Api/CustomerProfile.Api.csproj" />
+    <Project Path="src/Services/ServiceRequestCommunication.Api/ServiceRequestCommunication.Api.csproj" />
   </Folder>
 </Solution>
