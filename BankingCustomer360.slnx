@@ -4,6 +4,7 @@
     <Project Path="src/Gateway/ApiGateway/ApiGateway.csproj" />
   </Folder>
   <Folder Name="/src/Services/">
+    <Project Path="src/Services/ComplaintManagement.Api/ComplaintManagement.Api.csproj" />
     <Project Path="src/Services/CustomerProfile.Api/CustomerProfile.Api.csproj" />
   </Folder>
 </Solution>
